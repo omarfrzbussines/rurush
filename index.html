@@ -530,6 +530,15 @@
 </div>
 
 <script>
+  // Quien llega desde la ficha de Google (no desde un anuncio) envía otro mensaje,
+  // para distinguir en WhatsApp de dónde vino cada persona.
+  if (new URLSearchParams(location.search).get('utm_campaign') === 'ficha') {
+    var mensajeFicha = encodeURIComponent('Hola, vi su ficha en Google y quiero información del entrenamiento personalizado');
+    document.querySelectorAll('[data-wa]').forEach(function (enlace) {
+      enlace.href = 'https://wa.me/51926918075?text=' + mensajeFicha;
+    });
+  }
+
   // Cuenta el clic en WhatsApp como conversión de Google Ads, si la medición está activada arriba.
   document.querySelectorAll('[data-wa]').forEach(function (enlace) {
     enlace.addEventListener('click', function () {
