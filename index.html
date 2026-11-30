@@ -5,11 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Entrenamiento personalizado en Trujillo | Rurush Fitness Club</title>
 <meta name="description" content="Entrena con un coach a tu lado y un plan hecho para ti. Entrenamiento personalizado y semipersonalizado en Av. Larco 997, Trujillo. Escríbenos por WhatsApp.">
-<meta name="theme-color" content="#0d0d0f">
+<meta name="theme-color" content="#c61e1e">
+<link rel="icon" type="image/png" sizes="48x48" href="img/icono-48.png">
+<link rel="apple-touch-icon" href="img/icono-180.png">
 <meta property="og:title" content="Entrenamiento personalizado en Trujillo | Rurush Fitness Club">
 <meta property="og:description" content="Coach a tu lado, plan hecho para ti y seguimiento de tu progreso. Av. Larco 997, Trujillo.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_PE">
+<meta property="og:url" content="https://omarfrzbussines.github.io/rurush/">
+<meta property="og:image" content="https://omarfrzbussines.github.io/rurush/img/compartir.jpg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@1,700;1,900&display=swap" rel="stylesheet">
 
 <!--
   MEDICIÓN DE GOOGLE ADS (pendiente)
@@ -29,309 +37,289 @@
 
 <style>
   :root {
-    --fondo: #0d0d0f;
-    --fondo-2: #16161a;
-    --borde: #2a2a31;
-    --texto: #f4f4f5;
-    --texto-suave: #a8a8b3;
-    --rojo: #e10600;
-    --rojo-claro: #ff2d20;
+    --rojo: #c61e1e;          /* rojo del logo */
+    --rojo-oscuro: #9d1414;
+    --negro: #0e0e10;
+    --carbon: #18181c;
+    --borde-oscuro: #2c2c33;
+    --blanco: #ffffff;
+    --gris: #f4f4f6;
+    --borde: #e3e3e8;
+    --texto: #16161a;
+    --suave: #5d5d68;
+    --suave-claro: #b4b4bf;
     --verde: #25d366;
-    --verde-oscuro: #128c4b;
-    --ancho: 1080px;
+    --ancho: 1120px;
+    --inclinacion: -17deg;   /* la misma caída del logo */
+    --titulos: "Exo 2", "Arial Narrow", system-ui, sans-serif;
   }
 
   *, *::before, *::after { box-sizing: border-box; }
-
   html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-
   body {
     margin: 0;
-    background: var(--fondo);
+    background: var(--blanco);
     color: var(--texto);
     font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     font-size: 17px;
-    line-height: 1.55;
-    padding-bottom: 84px; /* espacio para la barra fija de WhatsApp en móvil */
+    line-height: 1.6;
+    padding-bottom: 82px; /* espacio para la barra fija de WhatsApp en móvil */
   }
-
+  img { max-width: 100%; display: block; }
   a { color: inherit; }
-
-  .contenedor {
-    width: 100%;
-    max-width: var(--ancho);
-    margin: 0 auto;
-    padding: 0 20px;
-  }
+  a[href^="tel:"] { white-space: nowrap; }
+  .contenedor { width: 100%; max-width: var(--ancho); margin: 0 auto; padding: 0 20px; }
 
   /* ---------- Cabecera ---------- */
   .cabecera {
-    position: sticky;
-    top: 0;
-    z-index: 20;
-    background: rgba(13, 13, 15, 0.92);
-    backdrop-filter: blur(8px);
+    position: sticky; top: 0; z-index: 20;
+    background: var(--blanco);
     border-bottom: 1px solid var(--borde);
+    box-shadow: 0 1px 12px rgba(14, 14, 16, 0.06);
   }
   .cabecera .contenedor {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    height: 60px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    height: 64px;
   }
-  .marca {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    text-decoration: none;
-    font-weight: 900;
-    letter-spacing: 0.06em;
-    font-size: 15px;
-    text-transform: uppercase;
-    white-space: nowrap;
+  .marca { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .marca .simbolo { height: 38px; width: auto; }
+  .marca .letras { height: 26px; width: auto; }
+  .cabecera .telefono {
+    display: none;
+    font-weight: 700; text-decoration: none; color: var(--texto);
   }
-  .marca .rayo {
-    display: grid;
-    place-items: center;
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    background: var(--rojo);
-    flex: none;
-  }
-  .marca .rayo svg { width: 16px; height: 16px; fill: #fff; }
-  .marca small {
-    display: block;
-    font-weight: 600;
-    font-size: 10px;
-    letter-spacing: 0.14em;
-    color: var(--texto-suave);
-  }
+  .cabecera .lado { display: flex; align-items: center; gap: 20px; }
 
   /* ---------- Botones ---------- */
   .boton {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    min-height: 54px;
-    padding: 14px 26px;
-    border: 0;
-    border-radius: 12px;
-    background: var(--verde);
-    color: #06250f;
-    font: inherit;
-    font-weight: 800;
-    font-size: 18px;
-    text-decoration: none;
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    min-height: 56px; padding: 14px 18px;
+    border: 2px solid transparent; border-radius: 10px;
+    background: var(--verde); color: #05240e;
+    font-family: var(--titulos); font-style: italic; font-weight: 900;
+    font-size: 16px; letter-spacing: 0.02em; text-transform: uppercase; text-decoration: none;
+    white-space: nowrap;
     cursor: pointer;
-    transition: transform 0.12s ease, background 0.12s ease;
+    box-shadow: 0 8px 22px rgba(37, 211, 102, 0.28);
+    transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
   }
-  .boton:hover { background: #3be07a; transform: translateY(-1px); }
+  .boton:hover { transform: translateY(-2px); background: #38e079; box-shadow: 0 12px 26px rgba(37, 211, 102, 0.36); }
   .boton:active { transform: translateY(0); }
-  .boton:focus-visible, a:focus-visible {
-    outline: 3px solid #fff;
-    outline-offset: 3px;
-  }
   .boton svg { width: 24px; height: 24px; fill: currentColor; flex: none; }
-  .boton.chico { min-height: 40px; padding: 8px 14px; font-size: 14px; border-radius: 10px; }
+  .boton.chico { min-height: 42px; padding: 8px 16px; font-size: 14px; box-shadow: none; }
   .boton.chico svg { width: 18px; height: 18px; }
-  .boton.borde {
-    background: transparent;
-    color: var(--texto);
-    border: 1px solid var(--borde);
-    font-weight: 700;
+  .boton.linea {
+    background: transparent; color: var(--blanco);
+    border-color: rgba(255, 255, 255, 0.35); box-shadow: none;
   }
-  .boton.borde:hover { background: var(--fondo-2); }
+  .boton.linea:hover { background: rgba(255, 255, 255, 0.08); border-color: var(--blanco); }
+  .boton.linea.oscura { color: var(--texto); border-color: var(--borde); }
+  .boton.linea.oscura:hover { background: var(--gris); border-color: var(--texto); }
+  .boton.negro { background: var(--negro); color: var(--blanco); box-shadow: 0 10px 26px rgba(0, 0, 0, 0.3); }
+  .boton.negro:hover { background: #000; box-shadow: 0 14px 30px rgba(0, 0, 0, 0.38); }
+  .boton.negro svg { fill: var(--verde); }
+  .boton:focus-visible, a:focus-visible { outline: 3px solid #1a73e8; outline-offset: 3px; }
 
   /* ---------- Portada ---------- */
   .portada {
-    position: relative;
-    overflow: hidden;
-    padding: 56px 0 48px;
-    background:
-      radial-gradient(900px 420px at 85% -10%, rgba(225, 6, 0, 0.38), transparent 70%),
-      radial-gradient(600px 300px at -10% 110%, rgba(225, 6, 0, 0.18), transparent 70%),
-      var(--fondo);
+    position: relative; overflow: hidden;
+    background: var(--negro); color: var(--blanco);
+    padding: 52px 0 56px;
   }
+  .portada .panel { display: none; }
+  .portada .fondo-marca {
+    position: absolute; right: -70px; bottom: -30px;
+    width: 330px; opacity: 0.07; pointer-events: none;
+  }
+  .portada .contenedor { position: relative; z-index: 2; }
   .etiqueta {
-    display: inline-block;
-    margin: 0 0 18px;
-    padding: 6px 12px;
-    border: 1px solid rgba(255, 45, 32, 0.5);
-    border-radius: 999px;
-    color: #ff8a82;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+    display: inline-flex; align-items: center; gap: 10px;
+    margin: 0 0 20px;
+    color: #ff8f8f;
+    font-size: 12px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
   }
+  /* las dos barras inclinadas del logo */
+  .barras { display: inline-flex; gap: 4px; flex: none; transform: skewX(var(--inclinacion)); }
+  .barras::before, .barras::after { content: ""; display: block; height: 18px; background: var(--rojo); }
+  .barras::before { width: 3px; }
+  .barras::after { width: 10px; }
+
+  h1, h2, h3 { font-family: var(--titulos); font-style: italic; text-transform: uppercase; }
   h1 {
-    margin: 0 0 18px;
-    font-size: clamp(36px, 9vw, 68px);
-    line-height: 1.02;
-    font-weight: 900;
-    letter-spacing: -0.02em;
-    text-transform: uppercase;
-    max-width: 14ch;
+    margin: 0 0 20px;
+    font-size: clamp(40px, 11vw, 76px); line-height: 0.98; font-weight: 900; letter-spacing: -0.01em;
+    max-width: 11ch;
   }
-  h1 em { font-style: normal; color: var(--rojo-claro); }
-  .bajada {
-    margin: 0 0 28px;
-    max-width: 46ch;
-    font-size: 19px;
-    color: #d6d6dc;
+  h1 em { font-style: inherit; color: #ff3b3b; }
+  .bajada { margin: 0 0 30px; max-width: 44ch; font-size: 19px; color: #dcdce2; }
+  .acciones { display: flex; flex-wrap: wrap; gap: 12px; }
+  .acciones .boton { flex: 1 1 260px; }
+  .acciones .boton.linea { flex: 0 1 auto; }
+
+  /* ---------- Franja de datos ---------- */
+  .franja { background: var(--rojo); color: var(--blanco); }
+  .franja ul {
+    display: grid; grid-template-columns: repeat(2, 1fr);
+    margin: 0; padding: 0; list-style: none;
   }
-  .acciones { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
-  .confianza {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px 22px;
-    margin: 28px 0 0;
-    padding: 0;
-    list-style: none;
-    color: var(--texto-suave);
-    font-size: 15px;
+  .franja li { padding: 20px 8px 20px 0; }
+  .franja li:nth-child(n+3) { border-top: 1px solid rgba(255, 255, 255, 0.22); }
+  .franja strong {
+    display: block;
+    font-family: var(--titulos); font-style: italic; font-weight: 900;
+    font-size: 28px; line-height: 1.05; text-transform: uppercase;
   }
-  .confianza strong { color: var(--texto); }
-  .estrellas { color: #ffc531; letter-spacing: 1px; }
+  .franja span { display: block; margin-top: 4px; font-size: 14px; color: #ffdcdc; }
 
   /* ---------- Secciones ---------- */
-  section { padding: 56px 0; }
-  section.alterna { background: var(--fondo-2); border-block: 1px solid var(--borde); }
+  section { padding: 60px 0; }
+  .gris { background: var(--gris); }
+  .oscura { background: var(--negro); color: var(--blanco); }
+  .encabezado { margin-bottom: 34px; }
   h2 {
-    margin: 0 0 10px;
-    font-size: clamp(26px, 5.5vw, 38px);
-    line-height: 1.1;
-    font-weight: 900;
-    letter-spacing: -0.01em;
-    text-transform: uppercase;
+    display: flex; align-items: flex-start; gap: 14px;
+    margin: 0 0 12px;
+    font-size: clamp(30px, 6.4vw, 44px); line-height: 1.04; font-weight: 900; letter-spacing: -0.005em;
   }
-  .intro { margin: 0 0 32px; max-width: 56ch; color: var(--texto-suave); }
+  h2 .barras { margin-top: 0.14em; }
+  h2 .barras::before, h2 .barras::after { height: 0.82em; }
+  h2 .barras::before { width: 4px; }
+  h2 .barras::after { width: 14px; }
+  .intro { margin: 0; max-width: 58ch; color: var(--suave); }
+  .oscura .intro { color: var(--suave-claro); }
 
-  .rejilla { display: grid; gap: 16px; grid-template-columns: 1fr; }
+  .rejilla { display: grid; gap: 18px; grid-template-columns: 1fr; }
   .tarjeta {
-    padding: 24px;
-    border: 1px solid var(--borde);
-    border-radius: 16px;
-    background: var(--fondo);
-  }
-  section:not(.alterna) .tarjeta { background: var(--fondo-2); }
-  .tarjeta h3 { margin: 0 0 8px; font-size: 20px; font-weight: 800; }
-  .tarjeta p { margin: 0; color: var(--texto-suave); }
-  .icono {
-    display: grid;
-    place-items: center;
-    width: 46px;
-    height: 46px;
-    margin-bottom: 16px;
-    border-radius: 12px;
-    background: rgba(225, 6, 0, 0.16);
-    color: var(--rojo-claro);
-  }
-  .icono svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-
-  .modalidad { position: relative; }
-  .modalidad .tipo {
-    display: inline-block;
-    margin-bottom: 12px;
-    color: var(--rojo-claro);
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-  }
-  .modalidad ul { margin: 14px 0 0; padding: 0; list-style: none; }
-  .modalidad li {
     position: relative;
-    padding: 6px 0 6px 28px;
-    color: #d6d6dc;
+    padding: 28px 24px 26px;
+    background: var(--blanco);
+    border: 1px solid var(--borde); border-radius: 14px;
+    box-shadow: 0 2px 10px rgba(14, 14, 16, 0.04);
   }
+  .tarjeta h3 { margin: 0 0 8px; font-size: 22px; line-height: 1.12; font-weight: 900; }
+  .tarjeta p { margin: 0; color: var(--suave); }
+  .icono {
+    display: grid; place-items: center;
+    width: 52px; height: 52px; margin-bottom: 18px;
+    border-radius: 12px; background: var(--rojo); color: var(--blanco);
+  }
+  .icono svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* Modalidades */
+  .oscura .tarjeta { background: var(--carbon); border-color: var(--borde-oscuro); box-shadow: none; }
+  .oscura .tarjeta p { color: var(--suave-claro); }
+  .modalidad.principal { border-color: var(--rojo); box-shadow: 0 0 0 1px var(--rojo), 0 18px 40px rgba(198, 30, 30, 0.18); }
+  .modalidad .tipo {
+    display: inline-block; margin-bottom: 14px; padding: 5px 12px;
+    border-radius: 6px; background: rgba(255, 255, 255, 0.08); color: var(--blanco);
+    font-size: 12px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase;
+  }
+  .modalidad.principal .tipo { background: var(--rojo); }
+  .modalidad h3 { font-size: 26px; }
+  .modalidad ul { margin: 18px 0 0; padding: 18px 0 0; list-style: none; border-top: 1px solid var(--borde-oscuro); }
+  .modalidad li { position: relative; padding: 6px 0 6px 30px; color: #e4e4ea; }
   .modalidad li::before {
-    content: "";
-    position: absolute;
-    left: 2px;
-    top: 13px;
-    width: 14px;
-    height: 8px;
-    border-left: 3px solid var(--rojo-claro);
-    border-bottom: 3px solid var(--rojo-claro);
+    content: ""; position: absolute; left: 3px; top: 14px;
+    width: 14px; height: 7px;
+    border-left: 3px solid #ff3b3b; border-bottom: 3px solid #ff3b3b;
     transform: rotate(-45deg);
   }
 
+  /* Pasos */
   .pasos { counter-reset: paso; }
-  .paso { counter-increment: paso; }
+  .paso { counter-increment: paso; padding-top: 22px; overflow: hidden; }
   .paso::before {
-    content: counter(paso);
-    display: grid;
-    place-items: center;
-    width: 44px;
-    height: 44px;
-    margin-bottom: 16px;
-    border-radius: 50%;
-    background: var(--rojo);
-    color: #fff;
-    font-weight: 900;
-    font-size: 20px;
+    content: "0" counter(paso);
+    display: block; margin-bottom: 10px;
+    font-family: var(--titulos); font-style: italic; font-weight: 900;
+    font-size: 58px; line-height: 1; color: var(--rojo);
+  }
+  .paso::after {
+    content: ""; position: absolute; left: 0; top: 0; width: 100%; height: 4px; background: var(--rojo);
   }
 
-  /* ---------- Ubicación ---------- */
-  .datos { display: grid; gap: 16px; grid-template-columns: 1fr; }
-  .dato dt {
-    margin-bottom: 4px;
-    color: var(--texto-suave);
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-  }
+  /* Ubicación */
+  .ubicacion { display: grid; gap: 24px; grid-template-columns: 1fr; }
+  .datos { margin: 0; display: grid; gap: 0; }
+  .dato { padding: 18px 0; border-bottom: 1px solid var(--borde); }
+  .dato:first-child { padding-top: 0; }
+  .dato dt { margin-bottom: 4px; color: var(--rojo); font-size: 12px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; }
   .dato dd { margin: 0; font-size: 19px; font-weight: 700; }
-  .dato dd span { display: block; font-weight: 400; font-size: 16px; color: var(--texto-suave); }
-  dl { margin: 0; }
-
-  /* ---------- Cierre ---------- */
-  .cierre {
-    text-align: center;
-    background:
-      radial-gradient(700px 300px at 50% 0%, rgba(225, 6, 0, 0.32), transparent 70%),
-      var(--fondo);
+  .dato dd span { display: block; font-weight: 400; font-size: 16px; color: var(--suave); }
+  .dato a { text-decoration: none; }
+  .mapa {
+    min-height: 300px; border: 1px solid var(--borde); border-radius: 14px; overflow: hidden;
+    background: var(--gris);
   }
-  .cierre h2 { max-width: 20ch; margin-inline: auto; }
-  .cierre .intro { margin-inline: auto; }
+  .mapa iframe { display: block; width: 100%; height: 100%; min-height: 300px; border: 0; }
 
-  footer {
-    padding: 28px 0 36px;
-    border-top: 1px solid var(--borde);
-    color: var(--texto-suave);
-    font-size: 14px;
-  }
+  /* Cierre */
+  .cierre { position: relative; overflow: hidden; background: var(--rojo); color: var(--blanco); text-align: center; }
+  .cierre img.fondo-marca { position: absolute; left: -60px; top: -40px; width: 300px; opacity: 0.1; pointer-events: none; }
+  .cierre .contenedor { position: relative; }
+  .cierre h2 { display: block; max-width: 18ch; margin: 0 auto 14px; }
+  .cierre p { margin: 0 auto 28px; max-width: 40ch; color: #ffe1e1; }
+
+  footer { background: var(--negro); color: var(--suave-claro); padding: 40px 0 44px; font-size: 14px; }
+  footer img { height: 96px; width: auto; margin-bottom: 20px; }
   footer p { margin: 0 0 6px; }
+  footer a { color: var(--blanco); text-decoration: none; }
 
   /* ---------- Barra fija (móvil) ---------- */
   .barra-fija {
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    z-index: 30;
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
     padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
-    background: rgba(13, 13, 15, 0.96);
+    background: rgba(255, 255, 255, 0.97);
     border-top: 1px solid var(--borde);
+    box-shadow: 0 -6px 20px rgba(14, 14, 16, 0.1);
   }
   .barra-fija .boton { width: 100%; }
 
   /* ---------- Pantallas grandes ---------- */
-  @media (min-width: 760px) {
+  @media (min-width: 820px) {
     body { padding-bottom: 0; font-size: 18px; }
     .barra-fija { display: none; }
-    .portada { padding: 96px 0 84px; }
-    section { padding: 84px 0; }
+    .boton { font-size: 18px; padding: 14px 28px; }
+    .boton.chico { font-size: 14px; padding: 8px 16px; }
+    .cabecera .contenedor { height: 76px; }
+    .marca .simbolo { height: 46px; }
+    .marca .letras { height: 32px; }
+    .cabecera .telefono { display: inline; }
+
+    .portada { padding: 104px 0 112px; }
+    .portada .fondo-marca { display: none; }
+    .portada .panel {
+      display: block; position: absolute; top: 0; bottom: 0; right: -14%; width: 56%;
+      background: var(--rojo);
+      transform: skewX(var(--inclinacion)); transform-origin: bottom left;
+      z-index: 1;
+    }
+    .portada .panel::before {
+      content: ""; position: absolute; top: 0; bottom: 0; left: -30px; width: 10px; background: var(--rojo);
+    }
+    .portada .simbolo-grande {
+      position: absolute; z-index: 2; right: max(3vw, calc((100vw - var(--ancho)) / 2)); top: 50%;
+      width: min(25vw, 310px); transform: translateY(-50%);
+      filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.28));
+    }
+    .portada .texto { max-width: 56%; }
+    .acciones .boton { flex: 0 1 auto; }
+
+    .franja ul { grid-template-columns: repeat(4, 1fr); }
+    .franja li { padding: 26px 16px 26px 0; }
+    .franja li:nth-child(n+3) { border-top: 0; }
+    .franja li + li { padding-left: 24px; border-left: 1px solid rgba(255, 255, 255, 0.22); }
+
+    section { padding: 92px 0; }
+    .encabezado { margin-bottom: 44px; }
     .rejilla.tres { grid-template-columns: repeat(3, 1fr); }
     .rejilla.dos { grid-template-columns: repeat(2, 1fr); }
-    .datos { grid-template-columns: repeat(3, 1fr); }
-    .marca { font-size: 17px; }
+    .ubicacion { grid-template-columns: 5fr 7fr; gap: 48px; align-items: stretch; }
+    .mapa, .mapa iframe { min-height: 380px; }
+    .cierre img.fondo-marca { width: 420px; left: -40px; top: -60px; }
   }
+  @media (max-width: 819px) { .portada .simbolo-grande { display: none; } }
+  @media (max-width: 380px) { .marca .letras { height: 21px; } .marca .simbolo { height: 32px; } }
 
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
@@ -341,58 +329,79 @@
 </head>
 <body>
 
+<!-- Ícono de WhatsApp, se reutiliza en todos los botones -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="wa" viewBox="0 0 24 24">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </symbol>
+</svg>
+
 <header class="cabecera">
   <div class="contenedor">
     <a class="marca" href="#inicio" aria-label="Rurush Fitness Club, inicio">
-      <span class="rayo" aria-hidden="true">
-        <svg viewBox="0 0 24 24"><path d="M13.5 2 4 13.5h6L8.5 22 20 9.5h-6.5z"/></svg>
-      </span>
-      <span>Rurush<small>Fitness Club</small></span>
+      <img class="simbolo" src="img/marca-roja.png" alt="" width="640" height="564">
+      <img class="letras" src="img/texto-rojo.png" alt="Rurush Fitness Club" width="640" height="147">
     </a>
-    <a class="boton chico" data-wa href="https://wa.me/51926918075?text=Hola%2C%20vi%20su%20anuncio%20en%20Google%20y%20quiero%20informaci%C3%B3n%20del%20entrenamiento%20personalizado" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.500-.7-1.700-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.700 6.700 0 0 1-3.300-2.900c-.2-.4.2-.4.600-1.200.1-.2 0-.3 0-.5l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.300a2.900 2.900 0 0 0-.9 2.200c0 1.300.9 2.500 1.100 2.700.1.2 1.900 2.900 4.600 4 1.700.7 2.300.7 3.200.6.500-.1 1.500-.6 1.800-1.200.2-.6.2-1.100.1-1.200 0-.1-.2-.2-.5-.300z"/></svg>
-      WhatsApp
-    </a>
+    <div class="lado">
+      <a class="telefono" href="tel:+51926918075">926 918 075</a>
+      <a class="boton chico" data-wa href="https://wa.me/51926918075?text=Hola%2C%20vi%20su%20anuncio%20en%20Google%20y%20quiero%20informaci%C3%B3n%20del%20entrenamiento%20personalizado" target="_blank" rel="noopener">
+        <svg aria-hidden="true"><use href="#wa"/></svg>
+        WhatsApp
+      </a>
+    </div>
   </div>
 </header>
 
 <main id="inicio">
 
   <section class="portada">
+    <div class="panel" aria-hidden="true"></div>
+    <img class="simbolo-grande" src="img/marca-blanca.png" alt="" width="640" height="564">
+    <img class="fondo-marca" src="img/marca-blanca.png" alt="" width="640" height="564">
     <div class="contenedor">
-      <p class="etiqueta">Entrenamiento personalizado · Trujillo</p>
-      <h1>Entrena con un coach <em>a tu lado</em></h1>
-      <p class="bajada">Un plan hecho para ti, un entrenador que corrige tu técnica en cada sesión y seguimiento de tu progreso. En Av. Larco, Trujillo.</p>
-      <div class="acciones">
-        <a class="boton" data-wa href="https://wa.me/51926918075?text=Hola%2C%20vi%20su%20anuncio%20en%20Google%20y%20quiero%20informaci%C3%B3n%20del%20entrenamiento%20personalizado" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/><path d="M16.6 14.200c-.3-.1-1.500-.8-1.800-.9-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-1.400-.7-2.500-1.600-3.300-3-.2-.3.1-.4.4-.900.1-.2.1-.4 0-.5l-.8-1.900c-.2-.4-.4-.4-.6-.4h-.5c-.2 0-.5.100-.7.300-.7.700-1 1.400-1 2.300 0 1.300.9 2.500 1.100 2.700.1.200 1.900 2.900 4.600 4 1.700.700 2.300.700 3.200.600.500-.100 1.500-.600 1.800-1.200.2-.600.2-1.100.1-1.200-.1-.200-.3-.200-.600-.300z"/></svg>
-          Escríbenos por WhatsApp
-        </a>
-        <a class="boton borde" href="#modalidades">Ver modalidades</a>
+      <div class="texto">
+        <p class="etiqueta"><span class="barras" aria-hidden="true"></span>Entrenamiento personalizado · Trujillo</p>
+        <h1>Entrena con un coach <em>a tu lado</em></h1>
+        <p class="bajada">Un plan hecho para ti, un entrenador que corrige tu técnica en cada sesión y seguimiento real de tu progreso.</p>
+        <div class="acciones">
+          <a class="boton" data-wa href="https://wa.me/51926918075?text=Hola%2C%20vi%20su%20anuncio%20en%20Google%20y%20quiero%20informaci%C3%B3n%20del%20entrenamiento%20personalizado" target="_blank" rel="noopener">
+            <svg aria-hidden="true"><use href="#wa"/></svg>
+            Escríbenos por WhatsApp
+          </a>
+          <a class="boton linea" href="#modalidades">Ver modalidades</a>
+        </div>
       </div>
-      <ul class="confianza">
-        <li><span class="estrellas" aria-hidden="true">★★★★★</span> <strong>4.8</strong> en Google (37 reseñas)</li>
-        <li><strong>Av. Larco 997</strong>, Trujillo</li>
-        <li>Abierto de <strong>lunes a sábado</strong></li>
-      </ul>
     </div>
   </section>
 
+  <div class="franja">
+    <div class="contenedor">
+      <ul>
+        <li><strong>4.8 ★</strong><span>en Google, 37 reseñas</span></li>
+        <li><strong>1 a 1</strong><span>o en grupo pequeño</span></li>
+        <li><strong>Lun a sáb</strong><span>desde las 6:00 a. m.</span></li>
+        <li><strong>Av. Larco</strong><span>997, Víctor Larco</span></li>
+      </ul>
+    </div>
+  </div>
+
   <section>
     <div class="contenedor">
-      <h2>No entrenas solo</h2>
-      <p class="intro">En un gimnasio común te dan una rutina y te dejan. Aquí cada sesión tiene a alguien pendiente de ti.</p>
+      <div class="encabezado">
+        <h2><span class="barras" aria-hidden="true"></span>No entrenas solo</h2>
+        <p class="intro">En un gimnasio común te dan una rutina y te dejan. Aquí cada sesión tiene a alguien pendiente de ti.</p>
+      </div>
       <div class="rejilla tres">
         <article class="tarjeta">
           <div class="icono" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.500 20c.6-3.600 3.200-5.500 6.500-5.500s5.900 1.900 6.500 5.500"/><path d="M16 5.200a3.500 3.500 0 0 1 0 5.600M18.500 14.800c1.700.8 2.700 2.500 3 5.200"/></svg>
+            <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.600 3.200-5.500 6.500-5.500s5.900 1.900 6.500 5.500"/><path d="M16 5.200a3.500 3.500 0 0 1 0 5.600"/><path d="M18.500 14.800c1.700.8 2.700 2.500 3 5.200"/></svg>
           </div>
           <h3>Coach a tu lado</h3>
           <p>Tu entrenador te acompaña, corrige tu postura y ajusta la carga para que avances sin lesionarte.</p>
         </article>
         <article class="tarjeta">
           <div class="icono" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><rect x="5" y="3.500" width="14" height="17" rx="2"/><path d="M9 8.500h6M9 12.500h6M9 16.500h3.500"/></svg>
+            <svg viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 8.500h6M9 12.500h6M9 16.500h3.500"/></svg>
           </div>
           <h3>Plan hecho para ti</h3>
           <p>Partimos de una evaluación y armamos tu plan según tu objetivo, tu nivel y el tiempo que tienes.</p>
@@ -408,12 +417,14 @@
     </div>
   </section>
 
-  <section class="alterna" id="modalidades">
+  <section class="oscura" id="modalidades">
     <div class="contenedor">
-      <h2>Elige cómo entrenar</h2>
-      <p class="intro">Dos modalidades, el mismo cuidado. Escríbenos y te decimos cuál te conviene según tu objetivo.</p>
+      <div class="encabezado">
+        <h2><span class="barras" aria-hidden="true"></span>Elige cómo entrenar</h2>
+        <p class="intro">Dos modalidades, el mismo cuidado. Escríbenos y te decimos cuál te conviene según tu objetivo.</p>
+      </div>
       <div class="rejilla dos">
-        <article class="tarjeta modalidad">
+        <article class="tarjeta modalidad principal">
           <span class="tipo">Uno a uno</span>
           <h3>Entrenamiento personalizado</h3>
           <p>Un coach dedicado solo a ti durante toda la sesión.</p>
@@ -437,10 +448,12 @@
     </div>
   </section>
 
-  <section id="como-empezar">
+  <section class="gris" id="como-empezar">
     <div class="contenedor">
-      <h2>Empieza en tres pasos</h2>
-      <p class="intro">Sin trámites. Todo se coordina por WhatsApp.</p>
+      <div class="encabezado">
+        <h2><span class="barras" aria-hidden="true"></span>Empieza en tres pasos</h2>
+        <p class="intro">Sin trámites. Todo se coordina por WhatsApp.</p>
+      </div>
       <div class="rejilla tres pasos">
         <article class="tarjeta paso">
           <h3>Escríbenos</h3>
@@ -458,36 +471,47 @@
     </div>
   </section>
 
-  <section class="alterna" id="ubicacion">
+  <section id="ubicacion">
     <div class="contenedor">
-      <h2>Dónde estamos</h2>
-      <p class="intro">En plena Av. Larco, en Víctor Larco Herrera.</p>
-      <dl class="datos">
-        <div class="tarjeta dato">
-          <dt>Dirección</dt>
-          <dd>Av. Larco 997<span>Víctor Larco Herrera, Trujillo</span></dd>
+      <div class="encabezado">
+        <h2><span class="barras" aria-hidden="true"></span>Dónde estamos</h2>
+        <p class="intro">En plena Av. Larco, en Víctor Larco Herrera.</p>
+      </div>
+      <div class="ubicacion">
+        <div>
+          <dl class="datos">
+            <div class="dato">
+              <dt>Dirección</dt>
+              <dd>Av. Larco 997<span>Víctor Larco Herrera, Trujillo</span></dd>
+            </div>
+            <div class="dato">
+              <dt>Horario</dt>
+              <dd>Lunes a viernes, 6:00&nbsp;a.&nbsp;m. a 10:00&nbsp;p.&nbsp;m.<span>Sábados, 7:00&nbsp;a.&nbsp;m. a 6:00&nbsp;p.&nbsp;m.</span></dd>
+            </div>
+            <div class="dato">
+              <dt>WhatsApp y teléfono</dt>
+              <dd><a href="tel:+51926918075">926 918 075</a><span>Respondemos en horario de atención</span></dd>
+            </div>
+          </dl>
+          <p style="margin:26px 0 0">
+            <a class="boton linea oscura" href="https://www.google.com/maps/search/?api=1&query=RURUSH+FITNESS+CLUB+LARCO+Av.+Larco+997+Trujillo" target="_blank" rel="noopener">Cómo llegar</a>
+          </p>
         </div>
-        <div class="tarjeta dato">
-          <dt>Horario</dt>
-          <dd>Lunes a viernes, 6:00 a. m. a 10:00 p. m.<span>Sábados, 7:00 a. m. a 6:00 p. m.</span></dd>
+        <div class="mapa">
+          <iframe title="Mapa de Rurush Fitness Club en Av. Larco 997, Trujillo" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+            src="https://www.google.com/maps?q=RURUSH+FITNESS+CLUB+LARCO,+Av.+Larco+997,+Trujillo&output=embed"></iframe>
         </div>
-        <div class="tarjeta dato">
-          <dt>WhatsApp y teléfono</dt>
-          <dd><a href="tel:+51926918075">926 918 075</a><span>Respondemos en horario de atención</span></dd>
-        </div>
-      </dl>
-      <p style="margin:24px 0 0">
-        <a class="boton borde" href="https://www.google.com/maps/search/?api=1&query=RURUSH+FITNESS+CLUB+LARCO+Av.+Larco+997+Trujillo" target="_blank" rel="noopener">Cómo llegar</a>
-      </p>
+      </div>
     </div>
   </section>
 
   <section class="cierre">
+    <img class="fondo-marca" src="img/marca-blanca.png" alt="" width="640" height="564" loading="lazy">
     <div class="contenedor">
       <h2>Tu primera sesión empieza con un mensaje</h2>
-      <p class="intro">Escríbenos hoy y coordinamos tu evaluación.</p>
-      <a class="boton" data-wa href="https://wa.me/51926918075?text=Hola%2C%20vi%20su%20anuncio%20en%20Google%20y%20quiero%20informaci%C3%B3n%20del%20entrenamiento%20personalizado" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/><path d="M16.6 14.200c-.3-.1-1.500-.8-1.800-.9-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-1.400-.7-2.500-1.600-3.300-3-.2-.3.1-.4.4-.900.1-.2.1-.4 0-.5l-.8-1.900c-.2-.4-.4-.4-.6-.4h-.5c-.2 0-.5.100-.7.300-.7.700-1 1.400-1 2.300 0 1.300.9 2.500 1.100 2.700.1.200 1.900 2.900 4.600 4 1.700.700 2.300.700 3.200.600.500-.100 1.500-.600 1.800-1.200.2-.600.2-1.100.1-1.200-.1-.200-.3-.200-.600-.300z"/></svg>
+      <p>Escríbenos hoy y coordinamos tu evaluación.</p>
+      <a class="boton negro" data-wa href="https://wa.me/51926918075?text=Hola%2C%20vi%20su%20anuncio%20en%20Google%20y%20quiero%20informaci%C3%B3n%20del%20entrenamiento%20personalizado" target="_blank" rel="noopener">
+        <svg aria-hidden="true"><use href="#wa"/></svg>
         Escríbenos por WhatsApp
       </a>
     </div>
@@ -497,7 +521,8 @@
 
 <footer>
   <div class="contenedor">
-    <p><strong style="color:var(--texto)">Rurush Fitness Club</strong> · Centro de entrenamiento personalizado</p>
+    <img src="img/logo-blanco.png" alt="Rurush Fitness Club" width="520" height="454" loading="lazy">
+    <p>Centro de entrenamiento personalizado</p>
     <p>Av. Larco 997, Víctor Larco Herrera, Trujillo, Perú · <a href="tel:+51926918075">926 918 075</a></p>
     <p>Al escribirnos por WhatsApp usamos tus datos solo para responder tu consulta.</p>
   </div>
@@ -505,7 +530,7 @@
 
 <div class="barra-fija">
   <a class="boton" data-wa href="https://wa.me/51926918075?text=Hola%2C%20vi%20su%20anuncio%20en%20Google%20y%20quiero%20informaci%C3%B3n%20del%20entrenamiento%20personalizado" target="_blank" rel="noopener">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/><path d="M16.6 14.200c-.3-.1-1.500-.8-1.800-.9-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-1.400-.7-2.500-1.600-3.300-3-.2-.3.1-.4.4-.900.1-.2.1-.4 0-.5l-.8-1.900c-.2-.4-.4-.4-.6-.4h-.5c-.2 0-.5.100-.7.300-.7.700-1 1.400-1 2.300 0 1.300.9 2.500 1.100 2.700.1.200 1.900 2.900 4.600 4 1.700.700 2.300.700 3.200.600.500-.100 1.500-.600 1.800-1.200.2-.600.2-1.100.1-1.200-.1-.200-.3-.200-.600-.300z"/></svg>
+    <svg aria-hidden="true"><use href="#wa"/></svg>
     Escríbenos por WhatsApp
   </a>
 </div>
