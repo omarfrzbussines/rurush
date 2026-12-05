@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Entrenamiento personalizado en Trujillo | Rurush Fitness Club</title>
-<meta name="description" content="Entrena con un coach a tu lado y un plan hecho para ti. Entrenamiento personalizado y semipersonalizado en Av. Larco 997, Trujillo. Escríbenos por WhatsApp.">
+<meta name="description" content="Entrena con un coach a tu lado y un plan hecho para ti. Entrenamiento personalizado y semipersonalizado en Av. Larco 997, Trujillo. Tu primera sesión es gratis.">
 <meta name="theme-color" content="#c61e1e">
 <link rel="icon" type="image/png" sizes="48x48" href="img/icono-48.png">
 <link rel="apple-touch-icon" href="img/icono-180.png">
@@ -145,7 +145,13 @@
     max-width: 11ch;
   }
   h1 em { font-style: inherit; color: #ff3b3b; }
-  .bajada { margin: 0 0 30px; max-width: 44ch; font-size: 19px; color: #dcdce2; }
+  .bajada { margin: 0 0 22px; max-width: 44ch; font-size: 19px; color: #dcdce2; }
+  .oferta {
+    display: inline-block; margin: 0 0 26px; padding: 9px 16px;
+    background: var(--blanco); color: var(--rojo); border-radius: 4px;
+    font-family: var(--titulos); font-style: italic; font-weight: 900;
+    font-size: 20px; line-height: 1.1; text-transform: uppercase; letter-spacing: 0.01em;
+  }
   .acciones { display: flex; flex-wrap: wrap; gap: 12px; }
   .acciones .boton { flex: 1 1 260px; }
   .acciones .boton.linea { flex: 0 1 auto; }
@@ -183,6 +189,8 @@
   .oscura .intro { color: var(--suave-claro); }
 
   .rejilla { display: grid; gap: 18px; grid-template-columns: 1fr; }
+  .fotos { display: grid; gap: 12px; grid-template-columns: repeat(2, 1fr); }
+  .fotos img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 10px; background: var(--carbon); }
   .tarjeta {
     position: relative;
     padding: 28px 24px 26px;
@@ -338,7 +346,7 @@
     </a>
     <div class="lado">
       <a class="telefono" href="tel:+51926918075">926 918 075</a>
-      <a class="boton chico" data-wa href="https://wa.me/51926918075?text=Hola%2C%20vi%20su%20anuncio%20en%20Google%20y%20quiero%20informaci%C3%B3n%20del%20entrenamiento%20personalizado" target="_blank" rel="noopener">
+      <a class="boton chico" data-wa href="https://wa.me/51926918075?text=Hola%2C%20vi%20su%20anuncio%20en%20Google%20y%20quiero%20agendar%20mi%20primera%20sesi%C3%B3n%20gratis" target="_blank" rel="noopener">
         <svg aria-hidden="true"><use href="#wa"/></svg>
         WhatsApp
       </a>
@@ -357,10 +365,11 @@
         <p class="etiqueta"><span class="barras" aria-hidden="true"></span>Entrenamiento personalizado · Trujillo</p>
         <h1>Entrena con un coach <em>a tu lado</em></h1>
         <p class="bajada">Un plan hecho para ti, un entrenador que corrige tu técnica en cada sesión y seguimiento real de tu progreso.</p>
+        <p class="oferta">Tu primera sesión es gratis</p>
         <div class="acciones">
-          <a class="boton" data-wa href="https://wa.me/51926918075?text=Hola%2C%20vi%20su%20anuncio%20en%20Google%20y%20quiero%20informaci%C3%B3n%20del%20entrenamiento%20personalizado" target="_blank" rel="noopener">
+          <a class="boton" data-wa href="https://wa.me/51926918075?text=Hola%2C%20vi%20su%20anuncio%20en%20Google%20y%20quiero%20agendar%20mi%20primera%20sesi%C3%B3n%20gratis" target="_blank" rel="noopener">
             <svg aria-hidden="true"><use href="#wa"/></svg>
-            Escríbenos por WhatsApp
+            Agenda tu sesión gratis
           </a>
           <a class="boton linea" href="#modalidades">Ver modalidades</a>
         </div>
@@ -371,9 +380,9 @@
   <div class="franja">
     <div class="contenedor">
       <ul>
+        <li><strong>Gratis</strong><span>tu primera sesión</span></li>
         <li><strong>4.8 ★</strong><span>en Google, 37 reseñas</span></li>
         <li><strong>1 a 1</strong><span>o en grupo pequeño</span></li>
-        <li><strong>Lun a sáb</strong><span>desde las 6:00 a. m.</span></li>
         <li><strong>Av. Larco</strong><span>997, Víctor Larco</span></li>
       </ul>
     </div>
@@ -407,6 +416,19 @@
           <h3>Seguimiento de tu progreso</h3>
           <p>Llevas tu entrenamiento y tus avances en nuestra app, para que veas con datos cómo vas mejorando.</p>
         </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="gris" id="club">
+    <div class="contenedor">
+      <div class="encabezado">
+        <h2><span class="barras" aria-hidden="true"></span>Conoce el club</h2>
+        <p class="intro">Un espacio amplio y equipado en Av. Larco para entrenar con tu coach.</p>
+      </div>
+      <div class="fotos">
+        <img src="img/club-1.jpg" alt="Sala de máquinas de Rurush Fitness Club" width="880" height="1100" loading="lazy">
+        <img src="img/club-2.jpg" alt="Zona de pesas y discos de Rurush Fitness Club" width="880" height="1100" loading="lazy">
       </div>
     </div>
   </section>
@@ -454,12 +476,12 @@
           <p>Cuéntanos tu objetivo y en qué horario puedes entrenar.</p>
         </article>
         <article class="tarjeta paso">
-          <h3>Agenda tu evaluación</h3>
-          <p>Te recibimos en el club, vemos tu punto de partida y resolvemos tus dudas.</p>
+          <h3>Ven a tu primera sesión gratis</h3>
+          <p>Te recibimos en el club, vemos tu punto de partida y entrenas con un coach, sin costo.</p>
         </article>
         <article class="tarjeta paso">
-          <h3>Entrena con tu plan</h3>
-          <p>Arrancas con tu coach y tu plan desde la primera sesión.</p>
+          <h3>Sigue con tu plan</h3>
+          <p>Si te gusta, armamos tu plan y continúas con tu coach.</p>
         </article>
       </div>
     </div>
@@ -502,11 +524,11 @@
   <section class="cierre">
     <img class="fondo-marca" src="img/marca-blanca.png" alt="" width="640" height="564" loading="lazy">
     <div class="contenedor">
-      <h2>Tu primera sesión empieza con un mensaje</h2>
-      <p>Escríbenos hoy y coordinamos tu evaluación.</p>
-      <a class="boton negro" data-wa href="https://wa.me/51926918075?text=Hola%2C%20vi%20su%20anuncio%20en%20Google%20y%20quiero%20informaci%C3%B3n%20del%20entrenamiento%20personalizado" target="_blank" rel="noopener">
+      <h2>Tu primera sesión es gratis</h2>
+      <p>Escríbenos hoy por WhatsApp y la agendamos.</p>
+      <a class="boton negro" data-wa href="https://wa.me/51926918075?text=Hola%2C%20vi%20su%20anuncio%20en%20Google%20y%20quiero%20agendar%20mi%20primera%20sesi%C3%B3n%20gratis" target="_blank" rel="noopener">
         <svg aria-hidden="true"><use href="#wa"/></svg>
-        Escríbenos por WhatsApp
+        Agenda tu sesión gratis
       </a>
     </div>
   </section>
@@ -523,9 +545,9 @@
 </footer>
 
 <div class="barra-fija">
-  <a class="boton" data-wa href="https://wa.me/51926918075?text=Hola%2C%20vi%20su%20anuncio%20en%20Google%20y%20quiero%20informaci%C3%B3n%20del%20entrenamiento%20personalizado" target="_blank" rel="noopener">
+  <a class="boton" data-wa href="https://wa.me/51926918075?text=Hola%2C%20vi%20su%20anuncio%20en%20Google%20y%20quiero%20agendar%20mi%20primera%20sesi%C3%B3n%20gratis" target="_blank" rel="noopener">
     <svg aria-hidden="true"><use href="#wa"/></svg>
-    Escríbenos por WhatsApp
+    Agenda tu sesión gratis
   </a>
 </div>
 
@@ -533,7 +555,7 @@
   // Quien llega desde la ficha de Google (no desde un anuncio) envía otro mensaje,
   // para distinguir en WhatsApp de dónde vino cada persona.
   if (new URLSearchParams(location.search).get('utm_campaign') === 'ficha') {
-    var mensajeFicha = encodeURIComponent('Hola, vi su ficha en Google y quiero información del entrenamiento personalizado');
+    var mensajeFicha = encodeURIComponent('Hola, vi su ficha en Google y quiero agendar mi primera sesión gratis');
     document.querySelectorAll('[data-wa]').forEach(function (enlace) {
       enlace.href = 'https://wa.me/51926918075?text=' + mensajeFicha;
     });
